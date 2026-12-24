@@ -47,7 +47,7 @@ For each format, `tags` accepts common names, such as `title` and `artist`.
 | `AudioMetadataException` | The base class of the three exceptions below |
 | `UnsupportedFormat` | The reader does not support the format, the version or the codec |
 | `FormatError` | The binary data is not valid |
-| `TagError` | A tag does not obey its specification |
+| `TagError` | A Vorbis comment name holds an invalid character. For an ID3v2 frame with a bad value, the reader gives an `AudioMetadataWarning` and skips the frame |
 
 `load` and `loads` also raise `ValueError` when the argument has the wrong type. `load` raises `FileNotFoundError` when the path does not exist. A damaged file can also raise an error of a different class.
 

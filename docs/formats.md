@@ -43,5 +43,7 @@ The plugin treats a `.mp4` file as video and does not read its tags. See [video 
 
 Vorbis comment names are not case-sensitive. When a tag has more than one value, the plugin uses the first one.
 
+The reader ignores an ID3v2 date or length that it cannot parse, and the result key is then absent. The `TDRC` frame must hold a full date, such as `2004-05-06`. A year alone, or a year and a month, gives no `date`. The `TYE` and `TYER` frames must hold four digits. The `TLE` and `TLEN` frames must hold only digits.
+
 ---
 [← Prev](extraction.md) · [Home](index.md) · [Next →](python.md)

@@ -4,6 +4,7 @@
 The source is read as text and AST. The package is never imported.
 """
 import ast
+import builtins
 import re
 import sys
 import tomllib
@@ -142,12 +143,19 @@ version = ast.literal_eval(assigned(tree("__about__.py"), "__version__"))
 check("reader version", re.findall(r"`ovos_ocp_files_plugin.__version__` is `([^`]+)`", page("docs/python.md")),
       [version])
 
-# every python block parses, and imports only names that the source defines
+# every python block parses, uses only names that it binds, and imports only names that the source defines
 public = {"ovos_ocp_files_plugin": set(exported("api.py")) | set(exported("exceptions.py")),
           "ovos_ocp_files_plugin.plugin": {n.name for n in plugin.body if isinstance(n, ast.ClassDef)}}
 for md in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
     for block in re.findall(r"^```python\n(.*?)^```", md.read_text(encoding="utf-8"), re.M | re.S):
-        for node in ast.walk(ast.parse(block)):
+        nodes = list(ast.walk(ast.parse(block)))
+        bound = set(dir(builtins))
+        bound |= {n.id for n in nodes if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        bound |= {(a.asname or a.name).split(".")[0] for n in nodes
+                  if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+        used = sorted({n.id for n in nodes if isinstance(n, ast.Name)})
+        check(f"names in {md.name}", [n for n in used if n in bound], used)
+        for node in nodes:
             if isinstance(node, ast.ImportFrom):
                 wanted = [a.name for a in node.names]
                 check(f"imports in {md.name}",
