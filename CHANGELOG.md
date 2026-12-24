@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.3a2](https://github.com/OpenVoiceOS/ovos-ocp-files-plugin/tree/0.13.3a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-files-plugin/compare/0.13.3a1...0.13.3a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#15](https://github.com/OpenVoiceOS/ovos-ocp-files-plugin/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.13.3a1](https://github.com/OpenVoiceOS/ovos-ocp-files-plugin/tree/0.13.3a1) (2026-12-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-files-plugin/compare/0.13.2a3...0.13.3a1)
